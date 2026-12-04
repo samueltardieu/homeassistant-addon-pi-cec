@@ -4,15 +4,24 @@ on:
   push:
     branches: [staging, trying]
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
 jobs:
   on-push:
     name: Build docker images
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v2
+        uses: actions/checkout@0717577d45739eb3c851188b29f50ed6c0b2194e # v2
+        with:
+          persist-credentials: false
       - name: Build docker images
-        uses: home-assistant/builder@master
+        uses: home-assistant/builder@594133230c4f996d378a8e84a25e882d5d0cb81a # master
         with:
           args: |
             --test \
