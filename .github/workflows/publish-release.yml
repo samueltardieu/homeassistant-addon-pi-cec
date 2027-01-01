@@ -26,7 +26,7 @@ jobs:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
       - name: Publish
-        uses: home-assistant/builder@594133230c4f996d378a8e84a25e882d5d0cb81a # master
+        uses: home-assistant/builder@89e800ab2f12143ca2385362db8a902f795c7e30 # master
         with:
           args: |
             --armhf --armv7 \
